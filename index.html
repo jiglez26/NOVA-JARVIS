@@ -32,8 +32,8 @@ button,select{font:600 12px Orbitron;letter-spacing:.5px;color:#eaffff;backgroun
 <header><div class="brand">NOVA <span>JARVIS</span></div><div class="headright"><div class="online">NÚCLEO ACTIVO</div></div></header>
 <main>
 <section class="hero">
-<div class="heroText"><div class="eyebrow">Artificial intelligence system / 01</div><h1>HOLA, SOY<br><em>NOVA JARVIS</em></h1><div class="desc">Tu inteligencia artificial personal. Una presencia digital diseñada para pensar, conversar y evolucionar contigo.</div><div class="heroMeta"><div class="metric"><b>NEURAL CORE</b><span>Interfaz 3D activa</span></div><div class="metric"><b>VOICE LINK</b><span>Interacción por voz</span></div><div class="metric"><b>MEMORY</b><span>Local y privada</span></div></div></div>
-<div class="robotStage"><div class="scan"></div><canvas id="robot3d" aria-label="Androide tridimensional NOVA JARVIS"></canvas><div class="stageLabel">NOVA ANDROID / HOLOGRAPHIC AVATAR</div></div>
+<div class="heroText"><div class="eyebrow">Artificial intelligence system / 01</div><h1>HOLA, SOY<br><em>NOVA JARVIS</em></h1><div class="desc">Tu inteligencia artificial personal. Un androide de inteligencia artificial con apariencia humana, diseño blanco cerámico y articulaciones mecánicas.</div><div class="heroMeta"><div class="metric"><b>NEURAL CORE</b><span>Interfaz 3D activa</span></div><div class="metric"><b>VOICE LINK</b><span>Interacción por voz</span></div><div class="metric"><b>MEMORY</b><span>Local y privada</span></div></div></div>
+<div class="robotStage"><div class="scan"></div><canvas id="robot3d" aria-label="Androide tridimensional NOVA JARVIS"></canvas><div class="stageLabel">NOVA NS / HUMANOID ANDROID</div></div>
 </section>
 <div class="coreStatus"><span>● SISTEMA <b>EN LÍNEA</b></span><span>MODELO <b>NEURAL INTERFACE</b></span><span>SEGURIDAD <b>LOCAL</b></span></div>
 <section class="grid">
@@ -43,7 +43,7 @@ button,select{font:600 12px Orbitron;letter-spacing:.5px;color:#eaffff;backgroun
 <div class="tools"><select id="voice"><option value="">Voz predeterminada</option></select><button id="testVoice">PROBAR VOZ</button><button id="clear">BORRAR CHAT</button></div>
 <div class="note">La voz depende de las funciones disponibles en tu navegador. El historial se conserva en este dispositivo. La IA avanzada requiere configurar una clave privada en Vercel.</div></div>
 <aside class="glass side"><h3>◈ MÓDULOS DEL SISTEMA</h3>
-<div class="feature"><div class="featureIcon">✧</div><div><b>AVATAR 3D</b><small>Androide holográfico animado</small></div></div>
+<div class="feature"><div class="featureIcon">✧</div><div><b>AVATAR 3D</b><small>Humanoide blanco estilo NS-5</small></div></div>
 <div class="feature"><div class="featureIcon">◉</div><div><b>VOICE ENGINE</b><small>Entrada y salida de voz</small></div></div>
 <div class="feature"><div class="featureIcon">⌘</div><div><b>NEURAL MEMORY</b><small>Historial local de conversación</small></div></div>
 <div class="feature"><div class="featureIcon">⟡</div><div><b>AI CONNECTION</b><small>Preparado para motor de IA</small></div></div>
@@ -59,10 +59,10 @@ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(33,1,.1,1
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
 scene.add(new THREE.AmbientLight(0x8bcfff,1.8));const key=new THREE.PointLight(0x45dfff,38,14);key.position.set(3,3,4);scene.add(key);const rim=new THREE.PointLight(0x675aff,32,12);rim.position.set(-3,1,1);scene.add(rim);const top=new THREE.PointLight(0x9bf8ff,18,10);top.position.set(0,4,-1);scene.add(top);
 const avatar=new THREE.Group();scene.add(avatar);
-const metal=new THREE.MeshPhysicalMaterial({color:0x9bb7ca,metalness:.88,roughness:.23,clearcoat:1,clearcoatRoughness:.12});
-const dark=new THREE.MeshPhysicalMaterial({color:0x101d30,metalness:.85,roughness:.27});
-const glow=new THREE.MeshBasicMaterial({color:0x54eaff});
-const blue=new THREE.MeshBasicMaterial({color:0x477cff});
+const metal=new THREE.MeshPhysicalMaterial({color:0xe8edf2,metalness:.58,roughness:.19,clearcoat:1,clearcoatRoughness:.08});
+const dark=new THREE.MeshPhysicalMaterial({color:0x080d15,metalness:.72,roughness:.24,clearcoat:.8});
+const glow=new THREE.MeshBasicMaterial({color:0x2e9fff});
+const blue=new THREE.MeshBasicMaterial({color:0x176bff});
 function sphere(parent,x,y,z,sx,sy,sz,mat){const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m}
 function cyl(parent,x,y,z,rt,rb,h,mat,rx=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32,1),mat);m.position.set(x,y,z);m.rotation.x=rx;parent.add(m);return m}
 function torus(parent,x,y,z,r,t,mat,rx=0){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,80),mat);m.position.set(x,y,z);m.rotation.x=rx;parent.add(m);return m}
@@ -112,7 +112,7 @@ for(const s of [-1,1]){sphere(avatar,s*.34,-.87,.39,.28,.16,.07,dark);sphere(ava
 const head=new THREE.Group();head.position.y=.65;avatar.add(head);
 sphere(head,0,.12,0,.59,.76,.52,metal);
 sphere(head,0,-.16,.34,.51,.43,.25,dark);
-sphere(head,0,-.43,.40,.36,.17,.18,metal);
+sphere(head,0,-.43,.40,.36,.17,.18,metal);\nsphere(head,0,-.16,.555,.075,.16,.075,metal); // nariz sintética\nsphere(head,0,-.355,.535,.19,.055,.045,dark); // línea de labios\nfor(const s of [-1,1]){sphere(head,s*.40,-.22,.34,.105,.14,.12,metal);sphere(head,s*.53,-.04,.02,.105,.16,.13,metal)}
 sphere(head,0,-.49,.53,.19,.035,.025,glow);
 sphere(head,0,.015,.48,.49,.25,.13,dark);
 for(const s of [-1,1]){
