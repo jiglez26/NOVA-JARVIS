@@ -1,0 +1,10 @@
+{
+  "name": "NOVA JARVIS",
+  "short_name": "NOVA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b14",
+  "theme_color": "#07111f",
+  "description": "Asistente personal NOVA JARVIS",
+  "icons": []
+}
