@@ -2,51 +2,111 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><meta name="description" content="NOVA JARVIS, tu asistente personal de inteligencia artificial.">
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="data:,">
-<title>NOVA JARVIS</title>
+<meta name="theme-color" content="#030812"><meta name="description" content="NOVA JARVIS — asistente personal de inteligencia artificial">
+<link rel="manifest" href="/manifest.json"><title>NOVA JARVIS — AI CORE</title>
 <style>
-:root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:#18344b;--cyan:#39d9ff;--blue:#627dff;--muted:#8ca5b9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b43 0%,#07111f 42%,#040810 100%);color:#eaf7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #173047;background:#07111fcc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
-.brand{font-weight:800;letter-spacing:3px;color:var(--cyan)}.status{font-size:12px;color:#86e9c0}.status:before{content:"";display:inline-block;width:7px;height:7px;background:#49e5a2;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #49e5a2}
-main{max-width:850px;margin:auto;padding:24px 16px 30px}.hero{text-align:center;padding:25px 0 18px}
-.orb{width:142px;height:142px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid #3bdcff88;background:radial-gradient(circle at 50% 45%,#1e7390 0%,#12314b 40%,#07111f 72%);box-shadow:0 0 25px #22cfff55,inset 0 0 25px #36d9ff44;position:relative}
-.orb:before,.orb:after{content:"";position:absolute;border:1px solid #35d8ff55;border-radius:50%;inset:-10px;animation:pulse 3s infinite}.orb:after{inset:-21px;animation-delay:1.5s}.orb span{font-size:38px;color:#a8f3ff;text-shadow:0 0 20px #39d9ff}
-@keyframes pulse{50%{transform:scale(1.07);opacity:.35}}
-h1{font-size:27px;letter-spacing:4px;margin:8px 0}.sub{color:var(--muted);font-size:14px}
-.panel{background:#0a1624dd;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px #0005}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar label{font-size:12px;color:var(--muted)}select,button,textarea{font:inherit}select{background:#0d2031;color:#eaf7ff;border:1px solid #23445c;border-radius:10px;padding:9px;max-width:100%}
-#chat{height:300px;overflow:auto;padding:6px 2px 14px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#10283a;border:1px solid #1c4962}.user{align-self:flex-end;background:#17365b;border:1px solid #2a5e8b}.hint{font-size:11px;color:#83a0b6;margin-bottom:5px}
-.compose{display:flex;gap:9px;align-items:flex-end}.compose textarea{flex:1;resize:vertical;min-height:48px;max-height:130px;background:#06101c;border:1px solid #25435a;border-radius:13px;padding:13px;color:white;outline:none}.compose textarea:focus{border-color:var(--cyan)}
-button{border:1px solid #28617a;background:linear-gradient(135deg,#12617c,#263d86);color:white;border-radius:12px;padding:12px 15px;font-weight:650;cursor:pointer}button:disabled{opacity:.45}.mic{background:#102c42;min-width:48px}.secondary{background:#102033;border-color:#25435a;font-size:12px;padding:9px 11px}
-.note{color:#7894aa;font-size:12px;line-height:1.5;margin:14px 2px 0}.footer{text-align:center;color:#526f86;font-size:11px;padding:25px}
-@media(max-width:480px){main{padding:15px 12px}.hero{padding:19px 0}.orb{width:120px;height:120px}#chat{height:38vh;min-height:230px}.compose{gap:6px}.compose button{padding:12px 10px}}
-</style></head>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+:root{--cyan:#58edff;--blue:#477bff;--violet:#a36bff;--ink:#030812;--muted:#91a9c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#102b48 0,#071426 37%,#030812 76%);color:#eaf8ff;font-family:Rajdhani,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#3e9acb18 1px,transparent 1px),linear-gradient(90deg,#3e9acb18 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header{height:68px;padding:0 clamp(15px,4vw,48px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4bdcff30;background:#030914b8;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.brand{font:700 16px Orbitron,sans-serif;letter-spacing:3px;color:var(--cyan);text-shadow:0 0 15px #36dfff88}.brand span{color:#fff}.headright{display:flex;align-items:center;gap:16px}.online{font:600 11px Orbitron;color:#7af7c6;letter-spacing:1px}.online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#63ffc1;box-shadow:0 0 12px #63ffc1;margin-right:8px}
+main{width:min(1180px,100%);margin:auto;padding:20px clamp(12px,3vw,30px) 55px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:15px;min-height:510px}
+.heroText{padding:25px 0 30px}.eyebrow{font:600 10px Orbitron;letter-spacing:4px;color:var(--cyan);text-transform:uppercase}.hero h1{font:700 clamp(28px,5vw,58px) Orbitron,sans-serif;line-height:1.12;letter-spacing:1px;margin:17px 0 12px;text-shadow:0 0 28px #43dfff44}.hero h1 em{font-style:normal;color:var(--cyan)}.desc{color:#9bb5ce;font-size:19px;max-width:480px;line-height:1.35}.heroMeta{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap}.metric{border-left:2px solid #4de5ff;padding-left:11px}.metric b{display:block;font:600 12px Orbitron;color:#eafaff}.metric span{color:#7894b1;font-size:13px}
+.robotStage{height:490px;position:relative;min-width:0;isolation:isolate}.robotStage:before{content:"";position:absolute;width:72%;height:65%;left:14%;top:14%;border-radius:50%;background:#1476ad22;filter:blur(55px);z-index:-1}
+#robot3d{width:100%;height:100%;display:block;touch-action:pan-y}.stageLabel{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px Orbitron;letter-spacing:3px;color:#6ceaff;text-shadow:0 0 12px #36dfff;pointer-events:none}.scan{position:absolute;inset:12% 8%;border:1px solid #51dfff22;border-radius:50%;transform:rotateX(68deg);pointer-events:none}.scan:before,.scan:after{content:"";position:absolute;inset:12%;border:1px dashed #51dfff35;border-radius:50%}.scan:after{inset:-9%;border-style:solid;opacity:.35}
+.coreStatus{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 15px;border:1px solid #3acfff35;background:linear-gradient(90deg,#0b2235cc,#081323cc);border-radius:12px;font:10px Orbitron;letter-spacing:1px;color:#8db5d0}.coreStatus b{color:#70f5ff;font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:16px;margin-top:16px}.glass{background:linear-gradient(145deg,#0c1c2ce8,#07111feF);border:1px solid #3abfe83b;border-radius:18px;box-shadow:0 18px 55px #0005,inset 0 1px #ffffff0b;overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #4ccfff20}.panelHead h2{font:600 12px Orbitron;letter-spacing:2px;margin:0;color:#b8edff}.panelHead span{font:10px Orbitron;color:#5f829f}
+#chat{height:285px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px;scrollbar-color:#23617d transparent}.msg{max-width:88%;padding:12px 14px;border-radius:13px;line-height:1.35;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:linear-gradient(130deg,#10334a,#10223a);border:1px solid #40dfff45}.user{align-self:flex-end;background:linear-gradient(130deg,#20386c,#25305b);border:1px solid #7894ff55}.hint{font:9px Orbitron;letter-spacing:1.4px;color:#71dff5;margin-bottom:5px}
+.composer{display:flex;gap:9px;padding:13px;border-top:1px solid #4ccfff20;background:#050e1b}.composer textarea{min-width:0;flex:1;resize:vertical;min-height:47px;max-height:120px;background:#030a13;border:1px solid #2b5872;border-radius:11px;padding:12px;color:white;font:16px Rajdhani;outline:none}.composer textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px #35dfff22}
+button,select{font:600 12px Orbitron;letter-spacing:.5px;color:#eaffff;background:linear-gradient(135deg,#12516d,#253d80);border:1px solid #42dfff6b;border-radius:10px;padding:11px 13px;cursor:pointer}button:hover{filter:brightness(1.25);box-shadow:0 0 17px #35dfff35}button:disabled{opacity:.4}.mic{font-size:17px;min-width:46px}.tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 15px;border-top:1px solid #4ccfff20}.tools select{max-width:52%;padding:9px;background:#0a1b2b}.tools button{font-size:9px;padding:9px}
+.side{padding:18px}.side h3{font:600 11px Orbitron;letter-spacing:2px;color:#b7eaff;margin:0 0 16px}.feature{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #4ccfff17}.feature:last-child{border:0}.featureIcon{width:36px;height:36px;display:grid;place-items:center;border:1px solid #48dfff44;border-radius:10px;background:#0e2b40;color:#65eaff;font-size:18px;box-shadow:inset 0 0 15px #36dfff18}.feature b{display:block;font:10px Orbitron;color:#d9f5ff;margin-bottom:4px}.feature small{color:#7897b1;font-size:14px}
+.note{color:#6987a2;font-size:13px;line-height:1.4;padding:12px 17px 16px}.footer{text-align:center;padding:30px 0 0;color:#49677f;font:9px Orbitron;letter-spacing:2px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:0;min-height:unset}.heroText{text-align:center;padding:22px 0 0}.desc{margin:auto}.heroMeta{justify-content:center;margin-top:18px}.robotStage{height:370px;grid-row:1}.heroText{grid-row:2}.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.side h3{grid-column:1/-1}.feature{padding:10px 0}.coreStatus{font-size:9px}}
+@media(max-width:420px){header{height:58px}.brand{font-size:13px}.online{font-size:9px}.robotStage{height:325px}.hero h1{font-size:29px}.side{grid-template-columns:1fr}.side h3{grid-column:auto}.metric span{font-size:12px}.composer{gap:6px;padding:9px}.composer button{padding:10px}.tools select{max-width:100%;flex:1}}
+</style>
+</head>
 <body>
-<header><div class="brand">NOVA <span style="color:white">JARVIS</span></div><div class="status">Sistema activo</div></header>
-<main><section class="hero"><div class="orb"><span>✧</span></div><h1>NOVA JARVIS</h1><div class="sub">Tu asistente personal • Interfaz de voz inteligente</div></section>
-<section class="panel">
-<div class="toolbar"><label for="voice">Voz:</label><select id="voice"><option value="">Voz predeterminada</option></select><button class="secondary" id="testVoice">Probar voz</button><button class="secondary" id="clear">Limpiar chat</button></div>
-<div id="chat" aria-live="polite"><div class="msg bot"><div class="hint">NOVA JARVIS</div>Hola. Soy NOVA JARVIS. Puedo conversar contigo por texto o voz. ¿En qué puedo ayudarte?</div></div>
-<div class="compose"><button class="mic" id="mic" title="Hablar" aria-label="Hablar">🎙️</button><textarea id="prompt" placeholder="Escribe tu mensaje..." rows="1"></textarea><button id="send">Enviar</button></div>
-<p class="note">La voz utiliza las funciones disponibles en tu navegador. El historial se guarda únicamente en este dispositivo. La conexión con IA avanzada se activará al configurar de forma segura la clave del servicio.</p>
-</section><div class="footer">NOVA JARVIS • PROTOTIPO 1.0</div></main>
+<header><div class="brand">NOVA <span>JARVIS</span></div><div class="headright"><div class="online">NÚCLEO ACTIVO</div></div></header>
+<main>
+<section class="hero">
+<div class="heroText"><div class="eyebrow">Artificial intelligence system / 01</div><h1>HOLA, SOY<br><em>NOVA JARVIS</em></h1><div class="desc">Tu inteligencia artificial personal. Una presencia digital diseñada para pensar, conversar y evolucionar contigo.</div><div class="heroMeta"><div class="metric"><b>NEURAL CORE</b><span>Interfaz 3D activa</span></div><div class="metric"><b>VOICE LINK</b><span>Interacción por voz</span></div><div class="metric"><b>MEMORY</b><span>Local y privada</span></div></div></div>
+<div class="robotStage"><div class="scan"></div><canvas id="robot3d" aria-label="Androide tridimensional NOVA JARVIS"></canvas><div class="stageLabel">NOVA ANDROID / HOLOGRAPHIC AVATAR</div></div>
+</section>
+<div class="coreStatus"><span>● SISTEMA <b>EN LÍNEA</b></span><span>MODELO <b>NEURAL INTERFACE</b></span><span>SEGURIDAD <b>LOCAL</b></span></div>
+<section class="grid">
+<div class="glass"><div class="panelHead"><h2>◈ INTERFAZ DE COMUNICACIÓN</h2><span>CHANNEL 01</span></div>
+<div id="chat" aria-live="polite"><div class="msg bot"><div class="hint">NOVA / SISTEMA</div>Saludos. Soy NOVA JARVIS. Mi avatar está en línea. Puedes escribirme o activar el micrófono para hablar conmigo.</div></div>
+<div class="composer"><button class="mic" id="mic" title="Hablar">🎙</button><textarea id="prompt" placeholder="Escribe una instrucción para NOVA..." rows="1"></textarea><button id="send">ENVIAR ↗</button></div>
+<div class="tools"><select id="voice"><option value="">Voz predeterminada</option></select><button id="testVoice">PROBAR VOZ</button><button id="clear">BORRAR CHAT</button></div>
+<div class="note">La voz depende de las funciones disponibles en tu navegador. El historial se conserva en este dispositivo. La IA avanzada requiere configurar una clave privada en Vercel.</div></div>
+<aside class="glass side"><h3>◈ MÓDULOS DEL SISTEMA</h3>
+<div class="feature"><div class="featureIcon">✧</div><div><b>AVATAR 3D</b><small>Androide holográfico animado</small></div></div>
+<div class="feature"><div class="featureIcon">◉</div><div><b>VOICE ENGINE</b><small>Entrada y salida de voz</small></div></div>
+<div class="feature"><div class="featureIcon">⌘</div><div><b>NEURAL MEMORY</b><small>Historial local de conversación</small></div></div>
+<div class="feature"><div class="featureIcon">⟡</div><div><b>AI CONNECTION</b><small>Preparado para motor de IA</small></div></div>
+<div class="feature"><div class="featureIcon">⬡</div><div><b>HOLOGRAPHIC UI</b><small>Escena 3D interactiva</small></div></div>
+</aside></section>
+<div class="footer">NOVA JARVIS • NEXT GENERATION PERSONAL AI • PROTOTYPE 02</div>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.querySelector('#robot3d');
+try{
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(33,1,.1,100);camera.position.set(0,1.05,7.7);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+scene.add(new THREE.AmbientLight(0x8bcfff,1.8));const key=new THREE.PointLight(0x45dfff,38,14);key.position.set(3,3,4);scene.add(key);const rim=new THREE.PointLight(0x675aff,32,12);rim.position.set(-3,1,1);scene.add(rim);const top=new THREE.PointLight(0x9bf8ff,18,10);top.position.set(0,4,-1);scene.add(top);
+const avatar=new THREE.Group();scene.add(avatar);
+const metal=new THREE.MeshPhysicalMaterial({color:0x9bb7ca,metalness:.88,roughness:.23,clearcoat:1,clearcoatRoughness:.12});
+const dark=new THREE.MeshPhysicalMaterial({color:0x101d30,metalness:.85,roughness:.27});
+const glow=new THREE.MeshBasicMaterial({color:0x54eaff});
+const blue=new THREE.MeshBasicMaterial({color:0x477cff});
+function sphere(parent,x,y,z,sx,sy,sz,mat){const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m}
+function cyl(parent,x,y,z,rt,rb,h,mat,rx=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32,1),mat);m.position.set(x,y,z);m.rotation.x=rx;parent.add(m);return m}
+function torus(parent,x,y,z,r,t,mat,rx=0){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,80),mat);m.position.set(x,y,z);m.rotation.x=rx;parent.add(m);return m}
+// Torso and shoulders
+sphere(avatar,0,-1.28,0,.94,.72,.48,dark);sphere(avatar,0,-1.17,.02,.82,.58,.47,metal);sphere(avatar,0,-1.28,.46,.48,.24,.035,dark);sphere(avatar,0,-1.28,.50,.23,.09,.025,glow);
+for(const s of [-1,1]){sphere(avatar,s*.91,-.78,0,.35,.36,.36,metal);sphere(avatar,s*1.15,-1.25,0,.22,.5,.23,dark);sphere(avatar,s*1.15,-1.25,.18,.07,.34,.035,glow);cyl(avatar,s*.91,-.48,0,.16,.2,.24,dark);}
+// Neck
+cyl(avatar,0,-.42,0,.25,.28,.48,dark);torus(avatar,0,-.43,0,.25,.035,glow);
+// Head shell
+const head=new THREE.Group();head.position.y=.65;avatar.add(head);
+sphere(head,0,.12,0,.77,.88,.62,metal);sphere(head,0,-.12,.40,.62,.49,.28,dark);
+sphere(head,0,-.47,.38,.42,.17,.22,metal);sphere(head,0,-.51,.56,.22,.045,.035,glow);
+// Face mask, cheeks and eyes
+sphere(head,0,.04,.52,.58,.31,.16,dark);
+for(const s of [-1,1]){sphere(head,s*.27,.12,.64,.18,.105,.055,glow);sphere(head,s*.27,.12,.69,.085,.035,.018,new THREE.MeshBasicMaterial({color:0xe5ffff}));sphere(head,s*.61,-.16,.12,.16,.28,.22,dark);torus(head,s*.68,.04,.08,.17,.035,blue,Math.PI/2);}
+// brow and forehead emblem
+sphere(head,0,.49,.48,.16,.12,.045,dark);sphere(head,0,.49,.525,.065,.065,.025,glow);
+for(const s of [-1,1]){cyl(head,s*.75,.1,0,.12,.12,.22,blue,Math.PI/2);torus(head,s*.78,.1,0,.13,.025,glow,Math.PI/2)}
+// Floating shoulder/temple accents
+for(let i=0;i<3;i++){const a=new THREE.Mesh(new THREE.BoxGeometry(.08,.018,.018),glow);a.position.set(-.25+i*.25,-.76,.48);head.add(a)}
+// Halo rings
+const halo=new THREE.Group();halo.position.y=-.15;avatar.add(halo);const ring1=torus(halo,0,-1.7,0,1.35,.012,glow,Math.PI/2.25);const ring2=torus(halo,0,-1.7,0,1.55,.008,blue,Math.PI/2.1);ring2.rotation.y=.45;
+const orbit=new THREE.Group();orbit.position.y=-.6;avatar.add(orbit);for(let i=0;i<4;i++){const a=i*Math.PI/2;const p=sphere(orbit,Math.cos(a)*1.6,Math.sin(a)*.18,Math.sin(a)*.65,.045,.045,.045,glow)}
+// Small floating data particles
+const particles=new THREE.Group();scene.add(particles);for(let i=0;i<55;i++){const p=sphere(particles,(Math.random()-.5)*5,(Math.random()-.5)*4,(Math.random()-.5)*1.8,.012+Math.random()*.018,.012+Math.random()*.018,.012, i%4?glow:blue);p.userData.phase=Math.random()*6.28}
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.8,80),new THREE.MeshBasicMaterial({color:0x0d4260,transparent:true,opacity:.17,side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.18;scene.add(floor);
+let targetX=0,targetY=0;canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();targetY=((e.clientX-r.left)/r.width-.5)*.55;targetX=((e.clientY-r.top)/r.height-.5)*.22});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();head.rotation.y+=(targetY+Math.sin(t*.45)*.08-head.rotation.y)*.035;head.rotation.x+=(targetX+Math.sin(t*.7)*.025-head.rotation.x)*.035;avatar.position.y=Math.sin(t*1.15)*.055;avatar.rotation.y=Math.sin(t*.28)*.07;halo.rotation.y=t*.18;orbit.rotation.y=-t*.45;ring1.rotation.z=t*.17;ring2.rotation.z=-t*.13;particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0007});renderer.render(scene,camera)}animate();
+}catch(err){canvas.insertAdjacentHTML('afterend','<div style="color:#8eefff;text-align:center">Activa WebGL en tu navegador para ver el androide 3D.</div>');console.error(err)}
+</script>
 <script>
-const chat=document.querySelector('#chat'),input=document.querySelector('#prompt'),send=document.querySelector('#send'),mic=document.querySelector('#mic'),voiceSelect=document.querySelector('#voice');
-let voices=[];
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;const h=document.createElement('div');h.className='hint';h.textContent=who==='user'?'TÚ':'NOVA JARVIS';const b=document.createElement('div');b.textContent=text;d.append(h,b);chat.append(d);chat.scrollTop=chat.scrollHeight;return d}
-function loadHistory(){try{const old=JSON.parse(localStorage.getItem('nova-chat')||'[]');old.slice(-40).forEach(m=>add(m.text,m.who))}catch{}}
+const chat=document.querySelector('#chat'),input=document.querySelector('#prompt'),send=document.querySelector('#send'),mic=document.querySelector('#mic'),voiceSelect=document.querySelector('#voice');let voices=[];
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;const h=document.createElement('div');h.className='hint';h.textContent=who==='user'?'TÚ':'NOVA / SISTEMA';const b=document.createElement('div');b.textContent=text;d.append(h,b);chat.append(d);chat.scrollTop=chat.scrollHeight;return d}
 function save(text,who){try{const a=JSON.parse(localStorage.getItem('nova-chat')||'[]');a.push({text,who});localStorage.setItem('nova-chat',JSON.stringify(a.slice(-40)))}catch{}}
-function say(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='es-MX';const v=voices.find(x=>x.name===voiceSelect.value);if(v)u.voice=v;u.rate=1;u.pitch=1; speechSynthesis.speak(u)}
-function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('es'));voiceSelect.innerHTML='<option value="">Voz predeterminada</option>';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';voiceSelect.append(o)})}
+function loadHistory(){try{JSON.parse(localStorage.getItem('nova-chat')||'[]').slice(-40).forEach(m=>add(m.text,m.who))}catch{}}
+function say(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='es-MX';const v=voices.find(x=>x.name===voiceSelect.value);if(v)u.voice=v;u.rate=.96;u.pitch=.92;speechSynthesis.speak(u)}
+function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('es'));voiceSelect.innerHTML='<option value="">VOZ PREDETERMINADA</option>';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';voiceSelect.append(o)})}
 if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-async function reply(text){const waiting=add('Estoy procesando tu mensaje…','bot');try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const data=await res.json();waiting.remove();const answer=data.reply||data.error||'No pude obtener una respuesta.';add(answer,'bot');save(answer,'bot');say(answer)}catch(e){waiting.remove();const answer='No pude conectar con el servicio de IA. Comprueba tu conexión o intenta más tarde.';add(answer,'bot');save(answer,'bot')}}
+async function reply(text){const waiting=add('Procesando solicitud en el núcleo neural…','bot');try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const data=await res.json();waiting.remove();const answer=data.reply||data.error||'No pude obtener una respuesta.';add(answer,'bot');save(answer,'bot');say(answer)}catch{waiting.remove();const answer='No pude conectar con el servicio de IA. Comprueba tu conexión o inténtalo más tarde.';add(answer,'bot');save(answer,'bot')}}
 async function submit(){const t=input.value.trim();if(!t)return;input.value='';add(t,'user');save(t,'user');send.disabled=true;await reply(t);send.disabled=false;input.focus()}
 send.addEventListener('click',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
-document.querySelector('#clear').onclick=()=>{chat.innerHTML='';localStorage.removeItem('nova-chat');add('Conversación limpiada. ¿Qué hacemos ahora?','bot')};
-document.querySelector('#testVoice').onclick=()=>say('Hola. Soy NOVA JARVIS. Esta es una prueba de mi voz.');
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){const rec=new SR();rec.lang='es-MX';rec.interimResults=false;rec.onstart=()=>mic.textContent='⏺️';rec.onend=()=>mic.textContent='🎙️';rec.onresult=e=>{input.value=e.results[0][0].transcript;submit()};mic.onclick=()=>{try{rec.start()}catch{}}}else{mic.disabled=true;mic.title='Reconocimiento de voz no compatible en este navegador'}
+document.querySelector('#clear').onclick=()=>{chat.innerHTML='';localStorage.removeItem('nova-chat');add('Memoria de conversación local borrada. ¿Cuál es la siguiente instrucción?','bot')};
+document.querySelector('#testVoice').onclick=()=>say('Saludos. Soy NOVA JARVIS. Núcleo de voz activado.');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){const rec=new SR();rec.lang='es-MX';rec.interimResults=false;rec.onstart=()=>mic.textContent='◉';rec.onend=()=>mic.textContent='🎙';rec.onresult=e=>{input.value=e.results[0][0].transcript;submit()};mic.onclick=()=>{try{rec.start()}catch{}}}else{mic.disabled=true;mic.title='Reconocimiento de voz no compatible'}
 loadHistory();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script></body></html>
