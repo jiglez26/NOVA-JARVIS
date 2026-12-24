@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><meta name="description" content="NOVA JARVIS, tu asistente personal de inteligencia artificial.">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="data:,">
+<title>NOVA JARVIS</title>
+<style>
+:root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:#18344b;--cyan:#39d9ff;--blue:#627dff;--muted:#8ca5b9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b43 0%,#07111f 42%,#040810 100%);color:#eaf7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #173047;background:#07111fcc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.brand{font-weight:800;letter-spacing:3px;color:var(--cyan)}.status{font-size:12px;color:#86e9c0}.status:before{content:"";display:inline-block;width:7px;height:7px;background:#49e5a2;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #49e5a2}
+main{max-width:850px;margin:auto;padding:24px 16px 30px}.hero{text-align:center;padding:25px 0 18px}
+.orb{width:142px;height:142px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid #3bdcff88;background:radial-gradient(circle at 50% 45%,#1e7390 0%,#12314b 40%,#07111f 72%);box-shadow:0 0 25px #22cfff55,inset 0 0 25px #36d9ff44;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #35d8ff55;border-radius:50%;inset:-10px;animation:pulse 3s infinite}.orb:after{inset:-21px;animation-delay:1.5s}.orb span{font-size:38px;color:#a8f3ff;text-shadow:0 0 20px #39d9ff}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.35}}
+h1{font-size:27px;letter-spacing:4px;margin:8px 0}.sub{color:var(--muted);font-size:14px}
+.panel{background:#0a1624dd;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px #0005}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar label{font-size:12px;color:var(--muted)}select,button,textarea{font:inherit}select{background:#0d2031;color:#eaf7ff;border:1px solid #23445c;border-radius:10px;padding:9px;max-width:100%}
+#chat{height:300px;overflow:auto;padding:6px 2px 14px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#10283a;border:1px solid #1c4962}.user{align-self:flex-end;background:#17365b;border:1px solid #2a5e8b}.hint{font-size:11px;color:#83a0b6;margin-bottom:5px}
+.compose{display:flex;gap:9px;align-items:flex-end}.compose textarea{flex:1;resize:vertical;min-height:48px;max-height:130px;background:#06101c;border:1px solid #25435a;border-radius:13px;padding:13px;color:white;outline:none}.compose textarea:focus{border-color:var(--cyan)}
+button{border:1px solid #28617a;background:linear-gradient(135deg,#12617c,#263d86);color:white;border-radius:12px;padding:12px 15px;font-weight:650;cursor:pointer}button:disabled{opacity:.45}.mic{background:#102c42;min-width:48px}.secondary{background:#102033;border-color:#25435a;font-size:12px;padding:9px 11px}
+.note{color:#7894aa;font-size:12px;line-height:1.5;margin:14px 2px 0}.footer{text-align:center;color:#526f86;font-size:11px;padding:25px}
+@media(max-width:480px){main{padding:15px 12px}.hero{padding:19px 0}.orb{width:120px;height:120px}#chat{height:38vh;min-height:230px}.compose{gap:6px}.compose button{padding:12px 10px}}
+</style></head>
+<body>
+<header><div class="brand">NOVA <span style="color:white">JARVIS</span></div><div class="status">Sistema activo</div></header>
+<main><section class="hero"><div class="orb"><span>✧</span></div><h1>NOVA JARVIS</h1><div class="sub">Tu asistente personal • Interfaz de voz inteligente</div></section>
+<section class="panel">
+<div class="toolbar"><label for="voice">Voz:</label><select id="voice"><option value="">Voz predeterminada</option></select><button class="secondary" id="testVoice">Probar voz</button><button class="secondary" id="clear">Limpiar chat</button></div>
+<div id="chat" aria-live="polite"><div class="msg bot"><div class="hint">NOVA JARVIS</div>Hola. Soy NOVA JARVIS. Puedo conversar contigo por texto o voz. ¿En qué puedo ayudarte?</div></div>
+<div class="compose"><button class="mic" id="mic" title="Hablar" aria-label="Hablar">🎙️</button><textarea id="prompt" placeholder="Escribe tu mensaje..." rows="1"></textarea><button id="send">Enviar</button></div>
+<p class="note">La voz utiliza las funciones disponibles en tu navegador. El historial se guarda únicamente en este dispositivo. La conexión con IA avanzada se activará al configurar de forma segura la clave del servicio.</p>
+</section><div class="footer">NOVA JARVIS • PROTOTIPO 1.0</div></main>
+<script>
+const chat=document.querySelector('#chat'),input=document.querySelector('#prompt'),send=document.querySelector('#send'),mic=document.querySelector('#mic'),voiceSelect=document.querySelector('#voice');
+let voices=[];
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;const h=document.createElement('div');h.className='hint';h.textContent=who==='user'?'TÚ':'NOVA JARVIS';const b=document.createElement('div');b.textContent=text;d.append(h,b);chat.append(d);chat.scrollTop=chat.scrollHeight;return d}
+function loadHistory(){try{const old=JSON.parse(localStorage.getItem('nova-chat')||'[]');old.slice(-40).forEach(m=>add(m.text,m.who))}catch{}}
+function save(text,who){try{const a=JSON.parse(localStorage.getItem('nova-chat')||'[]');a.push({text,who});localStorage.setItem('nova-chat',JSON.stringify(a.slice(-40)))}catch{}}
+function say(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='es-MX';const v=voices.find(x=>x.name===voiceSelect.value);if(v)u.voice=v;u.rate=1;u.pitch=1; speechSynthesis.speak(u)}
+function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('es'));voiceSelect.innerHTML='<option value="">Voz predeterminada</option>';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';voiceSelect.append(o)})}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+async function reply(text){const waiting=add('Estoy procesando tu mensaje…','bot');try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const data=await res.json();waiting.remove();const answer=data.reply||data.error||'No pude obtener una respuesta.';add(answer,'bot');save(answer,'bot');say(answer)}catch(e){waiting.remove();const answer='No pude conectar con el servicio de IA. Comprueba tu conexión o intenta más tarde.';add(answer,'bot');save(answer,'bot')}}
+async function submit(){const t=input.value.trim();if(!t)return;input.value='';add(t,'user');save(t,'user');send.disabled=true;await reply(t);send.disabled=false;input.focus()}
+send.addEventListener('click',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
+document.querySelector('#clear').onclick=()=>{chat.innerHTML='';localStorage.removeItem('nova-chat');add('Conversación limpiada. ¿Qué hacemos ahora?','bot')};
+document.querySelector('#testVoice').onclick=()=>say('Hola. Soy NOVA JARVIS. Esta es una prueba de mi voz.');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const rec=new SR();rec.lang='es-MX';rec.interimResults=false;rec.onstart=()=>mic.textContent='⏺️';rec.onend=()=>mic.textContent='🎙️';rec.onresult=e=>{input.value=e.results[0][0].transcript;submit()};mic.onclick=()=>{try{rec.start()}catch{}}}else{mic.disabled=true;mic.title='Reconocimiento de voz no compatible en este navegador'}
+loadHistory();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
